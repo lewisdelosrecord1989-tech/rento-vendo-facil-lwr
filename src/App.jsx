@@ -8,6 +8,7 @@ const initialProperties = [
 ];
 const money = (v,t) => '$' + new Intl.NumberFormat('es-CO').format(v) + (t === 'Arriendo' ? ' / mes' : '');
 const readSaved = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+const writeSaved = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
 
 function App() {
   const [properties,setProperties] = useState(() => readSaved('rvf-properties', initialProperties));
@@ -21,21 +22,34 @@ function App() {
   const [notice,setNotice] = useState('');
   const [form,setForm] = useState({title:'',city:'',type:'Venta',price:'',beds:'',baths:'',area:'',description:'',contact:'',photos:[]});
 
-  useEffect(()=>{ localStorage.setItem('rvf-properties',JSON.stringify(properties)); },[properties]);
-  useEffect(()=>{ localStorage.setItem('rvf-favorites',JSON.stringify(saved)); },[saved]);
+  useEffect(()=>{ if(!writeSaved('rvf-properties',properties)) setNotice('El almacenamiento de este navegador está lleno. Tus cambios recientes podrían no conservarse; reduce el tamaño o la cantidad de fotografías.'); },[properties]);
+  useEffect(()=>{ if(!writeSaved('rvf-favorites',saved)) setNotice('No fue posible guardar tus favoritos en este navegador.'); },[saved]);
   const filtered = useMemo(()=>properties.filter(p=>(mode==='Todos'||p.type===mode)&&[p.title,p.city].join(' ').toLowerCase().includes(query.toLowerCase())),[properties,mode,query]);
 
   const updateForm = (e) => setForm(f=>({...f,[e.target.name]:e.target.value}));
-  const addPhotos = (e) => {
-    const files = Array.from(e.target.files || []);
+  const addPhotos = async (e) => {
+    const files = Array.from(e.target.files || []).filter(file=>file.type.startsWith('image/'));
     const remaining = 10-form.photos.length;
+    const chosen = files.slice(0,remaining);
     if(files.length>remaining) setNotice('Puedes agregar máximo 10 fotografías por inmueble.');
-    files.slice(0,remaining).forEach(file=>{
-      if(!file.type.startsWith('image/')) return;
-      const reader=new FileReader();
-      reader.onload=()=>setForm(f=>({...f,photos:[...f.photos,reader.result]}));
-      reader.readAsDataURL(file);
-    });
+    const currentBytes = form.photos.reduce((sum,src)=>sum+Math.ceil(src.length*0.75),0);
+    const selectedBytes = chosen.reduce((sum,file)=>sum+file.size,0);
+    if(currentBytes+selectedBytes>2500000){
+      setNotice('Para guardar el borrador en este dispositivo, el conjunto de fotos debe pesar máximo 2,5 MB. Elige imágenes más livianas.');
+      e.target.value='';
+      return;
+    }
+    try {
+      const photos = await Promise.all(chosen.map(file=>new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result);
+        reader.onerror=()=>reject(new Error('No se pudo leer una fotografía.'));
+        reader.readAsDataURL(file);
+      })));
+      setForm(f=>({...f,photos:[...f.photos,...photos].slice(0,10)}));
+    } catch {
+      setNotice('No pudimos cargar una de las fotografías. Intenta nuevamente.');
+    }
     e.target.value='';
   };
   const submitListing = (e) => {
