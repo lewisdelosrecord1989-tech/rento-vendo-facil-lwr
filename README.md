@@ -1,6 +1,6 @@
-# Rento Vendo Fácil LWR
+# HABITARA
 
-Plataforma inmobiliaria para comprar, vender y arrendar inmuebles en Colombia.
+HABITARA es una plataforma inmobiliaria para comprar, vender y arrendar inmuebles en Colombia.
 
 ## Estado actual
 
