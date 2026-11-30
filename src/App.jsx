@@ -49,7 +49,7 @@ function App() {
 
   return <div className="app">
     <header className="nav">
-      <a className="brand" href="#inicio"><span className="brand-icon"><Home size={21}/></span><span>RENTO VENDO <b>FÁCIL</b><small>LWR · INMOBILIARIA</small></span></a>
+      <a className="brand" href="#inicio"><span className="brand-icon"><Home size={21}/></span><span>HABITARA<small>INMOBILIARIA EN COLOMBIA</small></span></a>
       <nav className={mobileOpen?'nav-open':''}><a href="#explorar" onClick={()=>setMobileOpen(false)}>Explorar</a><a href="#experiencia" onClick={()=>setMobileOpen(false)}>Nuestra esencia</a><button onClick={()=>{setShowForm(true);setMobileOpen(false)}}>Publicar inmueble</button></nav>
       <div className="nav-actions"><button className="login" onClick={()=>setShowLogin(true)}>Ingresar</button><button className="publish" onClick={()=>setShowForm(true)}>Publicar inmueble <ArrowRight size={16}/></button></div>
       <button className="mobile-menu" aria-label="Abrir menú" onClick={()=>setMobileOpen(v=>!v)}>{mobileOpen?<X/>:<Menu/>}</button>
@@ -95,7 +95,7 @@ function App() {
 
       <section className="publish-banner" id="publicar"><div><span className="eyebrow">¿TIENES UN INMUEBLE?</span><h2>Tu propiedad merece<br/>ser encontrada.</h2><p>Prepara tu anuncio con fotografías y los datos principales de tu inmueble.</p></div><div className="publish-side"><span className="publish-price">$20.000 COP</span><small>Tarifa prevista por publicación</small><button onClick={()=>setShowForm(true)}>Comenzar publicación <ArrowRight size={17}/></button></div></section>
     </main>
-    <footer><a className="brand footer-brand" href="#inicio"><span className="brand-icon"><Home size={20}/></span><span>RENTO VENDO <b>FÁCIL</b><small>LWR · INMOBILIARIA</small></span></a><span>© 2026 Rento Vendo Fácil LWR · Colombia</span><a href="mailto:soporte@rentovendofacil.com">Contacto</a></footer>
+    <footer><a className="brand footer-brand" href="#inicio"><span className="brand-icon"><Home size={20}/></span><span>HABITARA<small>INMOBILIARIA EN COLOMBIA</small></span></a><span>© 2026 HABITARA · Colombia</span><a href="mailto:soporte@rentovendofacil.com">Contacto</a></footer>
 
     {notice&&<div className="notice" role="status"><span>{notice}</span><button onClick={()=>setNotice('')}><X size={16}/></button></div>}
     {showForm&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowForm(false)}}><section className="modal listing-modal"><button className="modal-close" onClick={()=>setShowForm(false)}><X/></button><span className="eyebrow dark">PUBLICA TU PROPIEDAD</span><h2>Cuéntanos sobre tu inmueble</h2><p className="modal-intro">Completa los datos para preparar tu anuncio. Máximo 10 fotografías.</p><form onSubmit={submitListing}>
