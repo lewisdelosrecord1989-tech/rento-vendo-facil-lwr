@@ -22,3 +22,8 @@ Falta conectar y probar: autenticación segura, base de datos, almacenamiento pr
 ## Regla de fotografías
 
 El formulario limita cada borrador a 10 imágenes. El límite debe pasar a una configuración administrable cuando se implemente el backend.
+
+
+## Nota sobre fotografías en el prototipo
+
+Para evitar que el almacenamiento local del navegador se llene, el formulario de demostración limita el conjunto de fotografías a 2,5 MB y mantiene el máximo de 10 imágenes. En la versión pública, las fotografías deben almacenarse en un servicio de archivos conectado al backend; este límite local no sustituye esa arquitectura.
