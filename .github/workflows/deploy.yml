@@ -1,4 +1,4 @@
-name: Deploy Rento Vendo Fácil LWR
+name: Deploy HABITARA
 on:
   push:
     branches: [main]
